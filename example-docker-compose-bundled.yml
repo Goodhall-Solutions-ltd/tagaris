@@ -8,29 +8,43 @@
 # is the recommended option: keeping the database in its own container leaves
 # its major-version upgrades to the official postgres image. Use this file when
 # you want everything in one container and one set of volumes but still manage
-# it with Compose. Settings are read from an .env file next to this one. Full
-# guide: https://docs.tagaris.co.uk/self-host-bundled
+# it with Compose. Settings are read from an .env file next to this one: set
+# BETTER_AUTH_SECRET and BETTER_AUTH_URL there (example.env works; this file
+# does not read its database lines). An existing install keeps the secret it
+# already uses. Full guide: https://docs.tagaris.co.uk/self-host-bundled
 
 services:
   app:
     image: goodhallsolutions/tagaris-bundled:latest
     restart: unless-stopped
     environment:
-      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-change_me_generate_with_openssl_rand_base64_32}
+      # Required: compose refuses to start without it. Generate one with
+      # openssl rand -base64 32 and put it in .env.
+      BETTER_AUTH_SECRET: "${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET in .env. A new install generates one with openssl rand -base64 32. An existing install keeps the one it already uses}"
       BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:3000}
       # Optional extra origins allowed to make auth requests, comma-separated,
       # on top of BETTER_AUTH_URL (for reaching the instance over the LAN by IP,
       # for example). Leave BETTER_AUTH_URL as the canonical URL so single
       # sign-on redirects stay correct.
       BETTER_AUTH_TRUSTED_ORIGINS: ${BETTER_AUTH_TRUSTED_ORIGINS:-}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
       SSO_ISSUER: ${SSO_ISSUER:-}
       SSO_CLIENT_ID: ${SSO_CLIENT_ID:-}
       SSO_CLIENT_SECRET: ${SSO_CLIENT_SECRET:-}
       SSO_PROVIDER_NAME: ${SSO_PROVIDER_NAME:-}
+      SSO_ROLE_CLAIM: ${SSO_ROLE_CLAIM:-}
+      SSO_ROLE_MAP: ${SSO_ROLE_MAP:-}
+      SSO_ALLOWED_DOMAIN: ${SSO_ALLOWED_DOMAIN:-}
       # Hard kill switch for the REST API at /api/v1. Default on. Set to "false"
       # to disable the programmatic API install-wide.
       API_ENABLED: ${API_ENABLED:-true}
-      # Timezone for scheduled jobs (daily digest, backups, syncs).
+      UPDATE_CHECK: ${UPDATE_CHECK:-true}
+      CONNECT_URL: ${CONNECT_URL:-}
+      # Let webhooks reach addresses on a private network, for a chat server or an
+      # automation tool on your own network. Default off.
+      WEBHOOK_ALLOW_PRIVATE: ${WEBHOOK_ALLOW_PRIVATE:-false}
+      # The container's time zone: when scheduled jobs (daily digest, backups,
+      # syncs) run, and local times such as backup file names.
       TZ: ${TZ:-Europe/London}
     ports:
       - "3000:3000"

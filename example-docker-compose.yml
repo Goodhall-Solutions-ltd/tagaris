@@ -1,25 +1,27 @@
 # Tagaris, standard install: the app and its own PostgreSQL container.
 #
 # Save this file as docker-compose.yml, save example.env as .env next to it,
-# edit .env, then:
+# fill in the two secrets and the URL in .env, then:
 #   docker compose up -d
 #
-# The database settings, the auth secret and the public URL come from the .env
-# file; everything else has a sensible default. Full guide:
-# https://docs.tagaris.co.uk/self-hosting
+# The database password, the auth secret and the public URL come from the .env
+# file; everything else has a sensible default. Compose refuses to start while
+# the password or the secret is empty. An existing install keeps the values it
+# already uses. Full guide: https://docs.tagaris.co.uk/self-hosting
 
 services:
   postgres:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER:-tagaris}
+      # Required (letters, digits and underscores only); set it in .env.
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env, letters, digits and underscores only. An existing install keeps the password its database already uses}"
+      POSTGRES_DB: ${POSTGRES_DB:-tagaris}
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-tagaris} -d ${POSTGRES_DB:-tagaris}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -32,17 +34,32 @@ services:
       postgres:
         condition: service_healthy
     environment:
-      DATABASE_URL: ${DATABASE_URL}
-      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
+      DATABASE_URL: "postgresql://${POSTGRES_USER:-tagaris}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env, letters, digits and underscores only. An existing install keeps the password its database already uses}@postgres:5432/${POSTGRES_DB:-tagaris}?schema=public"
+      # Required: compose refuses to start without it. Generate one with
+      # openssl rand -base64 32 and put it in .env.
+      BETTER_AUTH_SECRET: "${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET in .env. A new install generates one with openssl rand -base64 32. An existing install keeps the one it already uses}"
       BETTER_AUTH_URL: ${BETTER_AUTH_URL}
       BETTER_AUTH_TRUSTED_ORIGINS: ${BETTER_AUTH_TRUSTED_ORIGINS:-}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+      TAGARIS_DB_ROLE: ${TAGARIS_DB_ROLE:-auto}
       LICENCE_ENFORCED: ${LICENCE_ENFORCED:-true}
       API_ENABLED: ${API_ENABLED:-true}
+      UPDATE_CHECK: ${UPDATE_CHECK:-true}
+      CONNECT_URL: ${CONNECT_URL:-}
+      # Let webhooks reach addresses on a private network, for a chat server or an
+      # automation tool on your own network. Default off.
+      WEBHOOK_ALLOW_PRIVATE: ${WEBHOOK_ALLOW_PRIVATE:-false}
       SSO_ISSUER: ${SSO_ISSUER:-}
       SSO_CLIENT_ID: ${SSO_CLIENT_ID:-}
       SSO_CLIENT_SECRET: ${SSO_CLIENT_SECRET:-}
       SSO_PROVIDER_NAME: ${SSO_PROVIDER_NAME:-}
+      SSO_ROLE_CLAIM: ${SSO_ROLE_CLAIM:-}
+      SSO_ROLE_MAP: ${SSO_ROLE_MAP:-}
+      SSO_ALLOWED_DOMAIN: ${SSO_ALLOWED_DOMAIN:-}
       NODE_ENV: production
+      # The container's time zone: when scheduled jobs (daily digest, backups,
+      # syncs) run, and local times such as backup file names.
+      TZ: ${TZ:-Europe/London}
       UPLOADS_DIR: /app/uploads
       PHOTOS_DIR: /app/data/photos
     ports:
