@@ -2,7 +2,7 @@
 
 Self-hosted IT asset management for internal IT teams, MSPs and homelabbers. Track hardware, software licences, warranties, stock, purchasing and assignments, let staff report faults from a QR label, sync devices in from Microsoft Intune and Jamf, and know where everything is.
 
-Tagaris runs as two containers, the app and PostgreSQL, on a small VPS or a homelab box with about 1 GB of memory. Your data stays on your server, with full export at any time. The one default outbound call is a daily version check, which sends the version, a random install ID and the month the server was set up, and can be switched off; the [privacy notice](https://tagaris.co.uk/privacy.html) has the detail.
+Tagaris runs as two containers, the app and PostgreSQL, on a small VPS or a homelab box with about 1 GB of memory. Your data stays on your server, with full export at any time. The one default outbound call is a daily version check, which sends the version, a random install ID and the month the server was set up, and can be switched off; the [privacy notice](https://tagaris.co.uk/privacy.html) has the detail. Images published before 29 November 2026 also let Prisma's command line tool contact Prisma's servers at each start; [Update check and privacy](https://docs.tagaris.co.uk/self-hosting#update-check-and-privacy) says how to stop it on an older version.
 
 This repository holds the deployment files: an example compose file and .env for the standard install, plus a single-container variant. Tagaris itself is a commercial product with a free tier and its source code is not published. Images are on [Docker Hub](https://hub.docker.com/r/goodhallsolutions/tagaris).
 
@@ -68,7 +68,7 @@ Take a backup, then pull a newer image and start the stack again; migrations run
 docker compose pull && docker compose up -d
 ```
 
-The `latest` tag tracks the current release. For anything beyond a trial, pin a major version such as `goodhallsolutions/tagaris:2`. See [Upgrading](https://docs.tagaris.co.uk/upgrading), and from 2.6.1 or earlier, [Upgrading to 2.6.2](https://docs.tagaris.co.uk/self-hosting#upgrading-to-262).
+The `latest` tag tracks the current release. For anything beyond a trial, pin a major version such as `goodhallsolutions/tagaris:2`. Only the latest release, now 2.6.2, gets security patches, as [SECURITY.md](SECURITY.md#supported-versions) sets out. See [Upgrading](https://docs.tagaris.co.uk/upgrading), and from 2.6.1 or earlier, [Upgrading to 2.6.2](https://docs.tagaris.co.uk/self-hosting#upgrading-to-262).
 
 Keep your `.env`: an existing install keeps the values it already uses. The database keeps the password it was created with, so a new one stops the app connecting, and a new `BETTER_AUTH_SECRET` signs everyone out and makes the saved secrets unreadable. A line added with `echo ... >> .env` overrides the earlier one, because Compose takes the last of two duplicate lines, so edit the existing line instead. If you take newer copies of the example files, carry your values across:
 

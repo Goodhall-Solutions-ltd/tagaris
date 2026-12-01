@@ -17,6 +17,30 @@ A vulnerability in Microsoft's own services, such as Microsoft Graph or Entra ID
 to the Microsoft Security Response Center (MSRC) at secure@microsoft.com, not to us.
 A problem in how Tagaris uses those services is ours, so report it to us as above.
 
+## Supported versions
+
+We support the latest release, which is 2.6.2. It is published as
+`goodhallsolutions/tagaris` and `goodhallsolutions/tagaris-bundled` for
+linux/amd64 and linux/arm64, under the tags `2.6.2`, `2.6`, `2` and `latest`,
+which in each repository point at the same image.
+
+| Version | Supported |
+| --- | --- |
+| 2.6.2 | Yes |
+| 2.6.1 and earlier | No: upgrade to 2.6.2 |
+
+The supported release gets security patches. When a fix needs no change to the
+application's code, such as a newer base image or dependency, we rebuild the
+image and push it again under the same tags, and the
+[changelog](https://tagaris.co.uk/changelog.html) gives the date. Pull the image
+again to pick it up. A fix that needs a code change comes as a new patch
+release. A release stops being supported when the next one is published. Older
+versions are not rebuilt, so a scanner keeps reporting findings in their tags
+that the supported release has fixed. For findings a scan of the supported
+release still shows, see [Images and dependencies](#images-and-dependencies)
+below. The [upgrading guide](https://docs.tagaris.co.uk/upgrading) covers
+moving to the latest release.
+
 ## How Tagaris is built for security
 
 - **Self-hosted.** The app runs on your infrastructure, verifies its licence
@@ -85,7 +109,8 @@ A problem in how Tagaris uses those services is ours, so report it to us as abov
 Release images are built for linux/amd64 and linux/arm64. We track dependency
 advisories with `npm audit` and update on a regular cadence. The container
 images are scanned for known vulnerabilities before each release. No known
-critical or high finding in them affects a running Tagaris. Scanners do flag
+critical or high finding in the supported release's images affects a running
+Tagaris. Scanners do flag
 better-auth 1.6.23 for the advisories in the table below (one rated
 critical). None of them affects Tagaris. From 2.6.2 the images leave out
 development and build tools such as Playwright and tsx; the TypeScript
