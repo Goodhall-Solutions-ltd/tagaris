@@ -19,27 +19,25 @@ A problem in how Tagaris uses those services is ours, so report it to us as abov
 
 ## Supported versions
 
-We support the latest release, which is 2.6.2. It is published as
-`goodhallsolutions/tagaris` and `goodhallsolutions/tagaris-bundled` for
-linux/amd64 and linux/arm64, under the tags `2.6.2`, `2.6`, `2` and `latest`,
-which in each repository point at the same image.
+We support the 2.6 series, published as `goodhallsolutions/tagaris` and
+`goodhallsolutions/tagaris-bundled` for linux/amd64 and linux/arm64. The current
+release is 2.6.3, under the tags `2.6.3`, `2.6`, `2` and `latest`, which in each
+repository point at the same image.
 
 | Version | Supported |
 | --- | --- |
-| 2.6.2 | Yes |
-| 2.6.1 and earlier | No: upgrade to 2.6.2 |
+| 2.6.x | Yes: update to 2.6.3 for the latest fixes |
+| 2.5 and earlier | No: upgrade to 2.6.3 |
 
-The supported release gets security patches. When a fix needs no change to the
+The current release gets security patches. When a fix needs no change to the
 application's code, such as a newer base image or dependency, we rebuild the
 image and push it again under the same tags, and the
 [changelog](https://tagaris.co.uk/changelog.html) gives the date. Pull the image
-again to pick it up. A fix that needs a code change comes as a new patch
-release. A release stops being supported when the next one is published. Older
-versions are not rebuilt, so a scanner keeps reporting findings in their tags
-that the supported release has fixed. For findings a scan of the supported
-release still shows, see [Images and dependencies](#images-and-dependencies)
-below. The [upgrading guide](https://docs.tagaris.co.uk/upgrading) covers
-moving to the latest release.
+again to pick it up. A fix that needs a code change comes as the next 2.6
+release rather than as a patch to earlier ones, so keep to the current release.
+Earlier releases are not rebuilt. The 2.6 series is supported until 2.7 is
+published. The [upgrading guide](https://docs.tagaris.co.uk/upgrading) covers
+moving to the current release.
 
 ## How Tagaris is built for security
 
@@ -107,29 +105,9 @@ moving to the latest release.
 ## Images and dependencies
 
 Release images are built for linux/amd64 and linux/arm64. We track dependency
-advisories with `npm audit` and update on a regular cadence. The container
-images are scanned for known vulnerabilities before each release. No known
-critical or high finding in the supported release's images affects a running
-Tagaris. Scanners do flag
-better-auth 1.6.23 for the advisories in the table below (one rated
-critical). None of them affects Tagaris. From 2.6.2 the images leave out
-development and build tools such as Playwright and tsx; the TypeScript
-package is still present.
-
-Advisories that scanners and `npm audit` report but that do not affect a
-running Tagaris, because they are in optional parts of a library that Tagaris
-does not enable:
-
-| Advisory | Component | Why Tagaris is not affected |
-| --- | --- | --- |
-| GHSA-965c-763c-88jm (CVE-2026-114607) | better-auth Magic Link plugin | Tagaris does not use magic link sign-in. The emailed two-factor code is a different mechanism. |
-| GHSA-r4xp-prcw-77qf | better-auth OAuth Proxy plugin | Tagaris does not use the OAuth proxy. |
-| GHSA-q84f-53jg-9ppm | better-auth device authorisation plugin | Tagaris does not use device authorisation. |
-| GHSA-44jh-23m7-hpcf | better-auth drizzle and kysely adapters | Tagaris uses the Prisma adapter. |
-
-The better-auth plugins Tagaris enables are generic OAuth (single sign-on),
-two-factor, the Expo plugin for the mobile app and the Next.js cookie helper,
-with the Prisma adapter. The upgrade to the patched better-auth line is planned
-for the next feature release, because it changes the single sign-on callback
-path and needs compatibility work so that no customer has to change their
-identity provider's configuration.
+advisories with `npm audit` and update on a regular cadence, and the container
+images are scanned for known vulnerabilities before each release. From 2.6.2
+the images leave out development and build tools such as Playwright and tsx.
+If a scanner reports a finding against a release image, email
+security@goodhallsolutions.co.uk and we will tell you whether it affects a
+running Tagaris and when it will be cleared.

@@ -68,7 +68,7 @@ Take a backup, then pull a newer image and start the stack again; migrations run
 docker compose pull && docker compose up -d
 ```
 
-The `latest` tag tracks the current release. For anything beyond a trial, pin a major version such as `goodhallsolutions/tagaris:2`. Only the latest release, now 2.6.2, gets security patches, as [SECURITY.md](SECURITY.md#supported-versions) sets out. See [Upgrading](https://docs.tagaris.co.uk/upgrading), and from 2.6.1 or earlier, [Upgrading to 2.6.2](https://docs.tagaris.co.uk/self-hosting#upgrading-to-262).
+The `latest` tag tracks the current release. For anything beyond a trial, pin a major version such as `goodhallsolutions/tagaris:2`. The 2.6 series is supported, and the current release, now 2.6.3, is the one that gets security patches, as [SECURITY.md](SECURITY.md#supported-versions) sets out. See [Upgrading](https://docs.tagaris.co.uk/upgrading), and from 2.6.1 or earlier, [Upgrading to 2.6.2](https://docs.tagaris.co.uk/self-hosting#upgrading-to-262).
 
 Keep your `.env`: an existing install keeps the values it already uses. The database keeps the password it was created with, so a new one stops the app connecting, and a new `BETTER_AUTH_SECRET` signs everyone out and makes the saved secrets unreadable. A line added with `echo ... >> .env` overrides the earlier one, because Compose takes the last of two duplicate lines, so edit the existing line instead. If you take newer copies of the example files, carry your values across:
 
