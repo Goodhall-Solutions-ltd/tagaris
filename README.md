@@ -2,6 +2,8 @@
 
 Self-hosted IT asset management for internal IT teams, MSPs and homelabbers. Track hardware, software licences, warranties, stock, purchasing and assignments, let staff report faults from a QR label, sync devices in from Microsoft Intune and Jamf, and know where everything is.
 
+**[Website](https://tagaris.co.uk) · [Live demo](https://demo.tagaris.co.uk) · [Documentation](https://docs.tagaris.co.uk) · [Install](#quick-start) · [Changelog](https://tagaris.co.uk/changelog.html) · [Latest release](https://github.com/goodhall-solutions-ltd/tagaris/releases/latest)**
+
 Tagaris runs as two containers, the app and PostgreSQL, on a small VPS or a homelab box with about 1 GB of memory. Your data stays on your server, with full export at any time. The one default outbound call is a daily version check, which sends the version, a random install ID and the month the server was set up, and can be switched off; the [privacy notice](https://tagaris.co.uk/privacy.html) has the detail. Images published before 29 November 2026 also let Prisma's command line tool contact Prisma's servers at each start; [Update check and privacy](https://docs.tagaris.co.uk/self-hosting#update-check-and-privacy) says how to stop it on an older version.
 
 This repository holds the deployment files: an example compose file and .env for the standard install, plus a single-container variant. Tagaris itself is a commercial product with a free tier and its source code is not published. Images are on [Docker Hub](https://hub.docker.com/r/goodhallsolutions/tagaris).
@@ -37,24 +39,21 @@ The full guide, including reverse proxy, storage and upgrades, is at [docs.tagar
 
 ## What it does
 
-- Hardware, software licences, domains, warranties and assignments in one place, with a dated history on every asset
-- Check-out and check-in to people and multi-level locations (site, floor, room, rack)
-- Accessories, components and consumables with low-stock alerts
-- Photos and attachments (receipts, invoices, manuals) on assets
-- Printable QR label sheets for assets and locations; scan a door, audit a room
-- Tagaris for iOS (iPhone and iPad), [on the App Store](https://apps.apple.com/gb/app/tagaris/id6801475105), and for Android, [on Google Play](https://play.google.com/store/apps/details?id=uk.co.tagaris.app): scan labels to look up, move and audit assets, or add new ones from the phone; audits keep working offline
-- Issues against assets (faults, changes, new kit, lost items) with a no-login staff form, so anyone can report a fault from a QR label
-- Vendors, purchase orders that become assets and stock when the delivery arrives, and support and lease contracts with notice-period reminders
-- Migrate from Snipe-IT or GLPI through their APIs with a preview first; CSV import with Snipe-IT and Halo presets; full export to CSV or JSON at any time
-- Built-in reports with CSV export and print (including spend by vendor and category), plus a custom report builder
-- A daily email digest of renewals due, warranty expiries, contracts to act on, low stock and new issues
-- Serial number intelligence: Dell, Lenovo and Apple formats recognised, with links to the maker's warranty lookup
-- Scheduled encrypted backups with restore, including S3-compatible offsite
-- Single sign-on with Microsoft Entra ID, Okta, Google Workspace or any OpenID Connect provider; two-factor authentication; email by SMTP, Microsoft 365 or Google Workspace
-- Roles, access groups for particular jobs, and site limits per person
-- A documented REST API (v1) with personal and organisation keys
+- **One register for everything IT.** Hardware, software licences, domains, warranties, accessories, components and consumables, with a dated history, photos and attachments (receipts, invoices, manuals) on every asset. Check assets out to people and to multi-level locations (site, floor, room, rack). Dell, Lenovo and Apple serial numbers are recognised, with links to the maker's warranty lookup.
+- **Labels, scanning and fault reporting.** Printable QR label sheets for assets and locations. The [iOS](https://apps.apple.com/gb/app/tagaris/id6801475105) and [Android](https://play.google.com/store/apps/details?id=uk.co.tagaris.app) apps scan a label to look up, move or audit an asset, or add one from the phone, and audits keep working offline. Anyone can report a fault from a label through a no-login staff form, and IT tracks the issue against the asset.
+- **Several organisations on one install.** For MSPs and groups: each organisation has its own register, people and settings, application administrators work across all of them, and an organisation's own users see only theirs. Roles, access groups for particular jobs and site limits per person say who may change what.
+- **Purchasing and contracts.** Vendors, purchase orders that become assets and stock when the delivery arrives, and support and lease contracts with notice-period reminders.
+- **Reporting and alerts.** Built-in reports with CSV export and print, spend by vendor and category, a custom report builder with saved reports, and a daily email digest of renewals due, warranty expiries, contracts to act on, low stock and new issues. Slack and Teams webhooks and a calendar feed carry the same alerts.
+- **Integrations and self-hosting.** Device sync from Microsoft Intune and Jamf Pro, people pulled from Microsoft Entra ID, single sign-on with Entra ID, Okta, Google Workspace or any OpenID Connect provider, two-factor authentication, email by SMTP, Microsoft 365 or Google Workspace, a Jira integration and a documented REST API with personal and organisation keys. Scheduled encrypted backups with restore and S3-compatible offsite, full export to CSV or JSON at any time, and migration from Snipe-IT or GLPI through their APIs with a preview first.
 
 Included on every plan: single sign-on, an org-wide audit log, a report builder, scheduled email reports, the API and a Jira integration. Device sync from Microsoft Intune is free, and the Jamf Pro connector is free and still in testing. A Team licence adds seats for the people who change things.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![An asset's page: details, whereabouts, history and attachments](screenshots/asset-detail.png) | ![The asset list with filters and search](screenshots/assets.png) |
+| ![The Reports page](screenshots/reports.png) | ![The locations tree, site to room](screenshots/locations-tree.png) |
 
 ## Free and paid
 
@@ -95,6 +94,8 @@ Bug reports and feature requests are welcome in [issues](https://github.com/good
 - iOS app (iPhone and iPad): https://apps.apple.com/gb/app/tagaris/id6801475105
 - Android app: https://play.google.com/store/apps/details?id=uk.co.tagaris.app
 - Docker Hub: https://hub.docker.com/r/goodhallsolutions/tagaris
+- Changelog: https://tagaris.co.uk/changelog.html
+- Releases: https://github.com/goodhall-solutions-ltd/tagaris/releases
 
 ## Licence
 
